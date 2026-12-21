@@ -66,7 +66,7 @@ the `kaggle` CLI's own `--help`.
 | # | value | source | date accessed |
 |---|---|---|---|
 | 35 | Kaggle CLI **2.2.5** at `~/.local/bin/kaggle`; `kaggle kernels push -h`: "`--accelerator ACC` … (e.g. 'NvidiaTeslaT4' for GPU T4 x2 …)" and "Retired accelerators such as 'NvidiaTeslaP100' are accepted but warn, since the session runs on a replacement instead"; `-t TIMEOUT` in seconds, "The global maximum time will not be exceeded" | `kaggle kernels push -h`, local CLI | 2026-12-21 |
-| 36 | `kaggle config view`: `auth_method: ACCESS_TOKEN`, credentials file `/home/andrew/.kaggle` (username not reproduced here) | `kaggle config view` | 2026-12-21 |
+| 36 | `kaggle config view`: `auth_method: ACCESS_TOKEN`, credentials under `~/.kaggle` (username not reproduced here) | `kaggle config view` | 2026-12-21 |
 | 37 | transformers latest on PyPI = **5.27.1** | https://pypi.org/pypi/transformers/json | 2026-12-21 |
 | 38 | `transformers/models/gemma4/modeling_gemma4.py` exists on `main` (HTTP 200) | https://raw.githubusercontent.com/huggingface/transformers/main/src/transformers/models/gemma4/modeling_gemma4.py | 2026-12-21 |
 | 39 | HF search `cellgemma` returns **46** models; none is a `google/*` quant. GGUF: galinilin, tenzro, mradermacher (-GGUF, -i1-GGUF), Akkermansia, Sandeep4235, ggufvault, Omega-Factory-Turbo. MLX: bsisduck (bf16, 4bit), pratikgx (4bit, 8bit), joeynyc (6bit-mixed, 8bit-g32), galinilin (8bit), goodmai (4bit-affine). vLLM NVFP4/MXFP4: IteraCompute | https://huggingface.co/api/models?search=cellgemma&limit=50 | 2026-12-21 |

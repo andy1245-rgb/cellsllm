@@ -499,7 +499,7 @@ recorded per seed for the T=0.7 arm.
 
 ### 5.5 Outputs
 
-One JSONL row per generation, written to `/home/andrew/cellsllm/results/ordering-control/`
+One JSONL row per generation, written to `results/ordering-control/`
 (not created by this spec) and kept on the Kaggle side as a notebook output:
 
 ```
