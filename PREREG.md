@@ -88,3 +88,51 @@ Candidate costs, from `dataset-availability-audit.md` (all accessed 2026-12-21):
 - no architectures, no implementation, until P1–P4 are defined against a named
   dataset and a measured manifest
 - no number enters the writeup without a PROVENANCE row
+
+---
+
+## Addendum 1 — 2026-12-21 — the eval target changed, after seeing two results
+
+**What changed.** The dataset row above listed four candidates (OTTO, ClinVar,
+ProteinGym, GDSC) and no named eval set. That was written when the question was
+"does the recipe transfer to a new domain". It is not any more: the question is
+"does CellGemma's design hold up, and can it be beaten".
+
+**Why, and what was seen first.** Two documents landed in this repo after the
+table above was written:
+
+1. `docs/clean-eval-protocol.md` — **Tahoe-100M is one of CellGemma's own
+   perturbation fine-tuning datasets** (model card, line 367, plus the `tahoe`
+   ExpressionDecoder shipped in the repo). AIDA v2 is a CELLxGENE + HCA
+   deposit, and the card names CELLxGENE, HCA and scBaseCount as pretraining
+   sources. The earlier "these two datasets are 0% contaminated" figure was
+   scContam's, measured against **Geneformer's** Genecorpus-30M — it does not
+   transfer to CellGemma.
+2. `docs/eval-audit.md` — the released artefacts contain **no split manifest
+   and no evaluation script**, so the 48.9% headline cannot be independently
+   reproduced from the released weights by anyone. Separately, the mean-shift
+   baseline is also supplied *to* CellGemma inside its prompt.
+
+**New eval target.** A post-release CELLxGENE collection:
+
+> *A Single-Nucleus Transcriptomic Atlas of Parkinson's Disease Progression
+> Across Human Brain Regions* — Nature Genetics, 2026-12-07,
+> DOI `10.1038/s41588-026-02834-1`, collection `b2169d1b-8c25-4e86-b03e-7eb425478379`
+
+Chosen because its publication date (2026-12-07) post-dates CellGemma's release
+(2026-12-01). Size measured from the curation API: **2,092,520 cells**,
+H5AD asset **30,649,220,206 bytes** (30.6 GB), ungated.
+Task: 27-way cell-type annotation from the top-1,000 ranked genes. Metric:
+macro-F1, donor-disjoint 5-fold, seeds 0–4. Arms: majority / GBM /
+ridge-logistic / CellGemma probe / shuffled-order.
+
+**Two corrections to the source document, found by re-checking it:**
+
+- It claimed the Parkinson's atlas was the *only* post-release collection in the
+  415-collection API. There are **six** with `published_at` ≥ 2026-12-01.
+- The gene count (17,266) is **UNVERIFIED** — the curation API returns `null`
+  for that field.
+
+**Hard gate still open:** a *preprint* of the atlas before 2026-12-01 would make
+it training data. The paper date is not the preprint date. This must be
+resolved before the protocol is valid.
