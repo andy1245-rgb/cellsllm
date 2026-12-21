@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.env
+.env.*
+
+data/
+*.parquet
+*.h5ad
+*.npy
+*.pt
+*.safetensors
+*.pkl
+*../data
