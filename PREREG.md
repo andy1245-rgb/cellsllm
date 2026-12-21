@@ -136,3 +136,35 @@ ridge-logistic / CellGemma probe / shuffled-order.
 **Hard gate still open:** a *preprint* of the atlas before 2026-12-01 would make
 it training data. The paper date is not the preprint date. This must be
 resolved before the protocol is valid.
+
+---
+
+## Addendum 2 — 2026-12-21 — the gate closed and the target changed again
+
+**The gate resolved against the target.** The Parkinson's atlas has a medRxiv
+preprint, `10.1101/2025.07.30.25332436`, **posted 2025-07-30** (v1,
+`published: NA`) — 17 months before the CellGemma release. Confirmed on the
+medRxiv API and Crossref. OpenAlex merges that preprint into the Nature Genetics
+record and reports 2026-12-14, which reads clean; the records of record do not.
+
+**All six post-release collections were checked** (`docs/eval-target-gate.md`):
+five fail. macaque (not human), Danio rerio (not human), 5XFAD (mouse, and a
+2026-11-25 preprint), Crohn (eLife 91792, Crossref created **2023-11-23**), and
+the Parkinson's atlas (above).
+
+**New eval target:**
+
+> *Coupled MAPK output and lineage identity define modes of osimertinib
+> resistance in EGFR-mutant lung adenocarcinoma* — Cancer Cell,
+> `10.1016/j.ccell.2026.11.005`, article dated 2026-12-04, no preprint found in
+> Crossref or Europe PMC. *Homo sapiens*, lung adenocarcinoma, 3 datasets,
+> **821,410 cells**, collection `df8ef04c-7a87-49d4-a127-f8d653d89d91`.
+
+**Still UNVERIFIED before this target is usable:**
+
+- absence of a found preprint is not absence of a preprint (unindexed
+  repository, or a different title, would be missed)
+- the collection's `cell_type` label set and class balance — the 27-way
+  annotation task needs it, and the curation API does not return labels
+- CellGemma's training **cutoff date** is not published: the gate assumes its
+  corpus snapshot predates 2026-12-01
